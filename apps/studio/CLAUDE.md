@@ -14,7 +14,7 @@ than a full-featured production tool.
    nginx guards with `auth_request`.
 3. **Transport controls** — play / stop, loop region, master VU meter, metrics.
 4. **Playback** — plays arranged clips through the openDAW audio engine with a moving playhead.
-5. **Effects rack** — per-audio-unit effect chain with 11 devices, an add-effect picker, a device
+5. **Effects rack** — per-audio-unit effect chain with 12 devices, an add-effect picker, a device
    editor, and drag & drop from the browser's Devices tab to insert an effect at a position. See
    `ui/Devices/` and `docs/architecture/studio-devices.md`.
 6. **Project persistence** — save / load / list / rename / archive / delete through `/api/project/*`

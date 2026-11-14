@@ -7,6 +7,7 @@ import {
   FoldDeviceBox,
   GateDeviceBox,
   MaximizerDeviceBox,
+  RevampDeviceBox,
   ReverbDeviceBox,
   StereoToolDeviceBox,
   TidalDeviceBox,
@@ -17,6 +18,7 @@ import { BitcrusherDevice } from './BitcrusherDevice';
 import { CompressorDevice } from './CompressorDevice';
 import { DattorroReverbDevice } from './DattorroReverbDevice';
 import { DelayDevice } from './DelayDevice';
+import { EqFilterDevice } from './EqFilterDevice';
 import { FreeReverbDevice } from './FreeReverbDevice';
 import { MaximizerDevice } from './MaximizerDevice';
 import { NoiseGateDevice } from './NoiseGateDevice';
@@ -30,6 +32,7 @@ export interface DeviceProps {
 }
 
 export const DEVICES: Record<string, FC<DeviceProps>> = {
+  [RevampDeviceBox.ClassName]: EqFilterDevice,
   [CompressorDeviceBox.ClassName]: CompressorDevice,
   [GateDeviceBox.ClassName]: NoiseGateDevice,
   [MaximizerDeviceBox.ClassName]: MaximizerDevice,

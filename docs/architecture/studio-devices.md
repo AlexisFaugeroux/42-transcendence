@@ -3,7 +3,7 @@
 App: `apps/studio` — `src/ui/Devices/`, `src/hooks/useParam.tsx`,
 `src/ui/components/MsnParam*`
 
-Eleven audio effects, editable per audio unit. The openDAW SDK provides the DSP
+Twelve audio effects, editable per audio unit. The openDAW SDK provides the DSP
 and the parameter model; everything in `ui/Devices/` is the React skin over it.
 
 ## The three moving parts
@@ -65,7 +65,7 @@ Two parallel tables, both keyed on the SDK box class name:
 renders a placeholder instead of crashing the rack.
 
 `EFFECT_ENTRIES` carries `label`, `icon`, `accent` and a `family`
-(`dynamics | distortion | space | stereo`) alongside the SDK `factory`. **The array
+(`filter | dynamics | distortion | space | stereo`) alongside the SDK `factory`. **The array
 order is the menu order, and `family` is what draws the separators** — the menu
 inserts a divider wherever the previous entry's family differs, so entries of one
 family must stay contiguous. Reordering the array reorders the menu; scattering a
@@ -111,6 +111,7 @@ disagree where the SDK name would not mean anything to a producer:
 
 | SDK box                   | Our device        |
 | ------------------------- | ----------------- |
+| `RevampDeviceBox`         | EQ / Filter       |
 | `CrusherDeviceBox`        | Bitcrusher        |
 | `FoldDeviceBox`           | Wavefolder        |
 | `GateDeviceBox`           | Noise Gate        |
@@ -142,6 +143,12 @@ Keep the mapping in the two tables. Do not rename around it.
 - **Reordering is an edit.** `audioUnit.audioEffects.move(effect, delta)` must be
   wrapped in `project.editing.modify`, like any other graph mutation — as must
   `project.api.insertEffect(field, factory, index)`.
+- **The EQ / Filter is a single box with seven bands.** `RevampDeviceBox` exposes
+  a high-pass, low shelf, three bells, high shelf and low-pass, each with its own
+  `enabled` parameter. Only the high-pass is on by default (`EffectParameterDefaults`),
+  so a fresh device barely changes the sound. A band that is off stays editable —
+  `EqFilterDevice` only dims it. The pass filters' `order` is an index `0..3`
+  meaning 12 / 24 / 36 / 48 dB/oct, not a number of poles.
 
 ## Where the specs live
 

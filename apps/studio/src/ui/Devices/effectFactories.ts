@@ -7,6 +7,7 @@ import {
   FoldDeviceBox,
   GateDeviceBox,
   MaximizerDeviceBox,
+  RevampDeviceBox,
   ReverbDeviceBox,
   StereoToolDeviceBox,
   TidalDeviceBox,
@@ -18,6 +19,7 @@ import { theme } from '@transcendence/ui';
 import type { StudioIconLabel } from '../components/StudioIcon/types';
 
 export type EffectDeviceLabel =
+  | 'EQ / Filter'
   | 'Compressor'
   | 'Noise Gate'
   | 'Maximizer'
@@ -30,7 +32,7 @@ export type EffectDeviceLabel =
   | 'Stereo Tool'
   | 'Tremolo / Autopan';
 
-export type EffectFamily = 'dynamics' | 'distortion' | 'space' | 'stereo';
+export type EffectFamily = 'filter' | 'dynamics' | 'distortion' | 'space' | 'stereo';
 
 export interface EffectEntry {
   boxName: string;
@@ -44,6 +46,14 @@ export interface EffectEntry {
 // L'ordre est celui du menu, et `family` y place les séparateurs : les entrées
 // d'une même famille doivent rester contiguës.
 export const EFFECT_ENTRIES: readonly EffectEntry[] = [
+  {
+    boxName: RevampDeviceBox.ClassName,
+    factory: EffectFactories.Revamp,
+    family: 'filter',
+    label: 'EQ / Filter',
+    icon: 'eq',
+    accent: theme.blue,
+  },
   {
     boxName: CompressorDeviceBox.ClassName,
     factory: EffectFactories.Compressor,

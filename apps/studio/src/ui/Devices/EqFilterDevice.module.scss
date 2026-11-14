@@ -1,0 +1,24 @@
+.eq {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  transition: opacity 0.1s;
+}
+
+.band + .band {
+  border-left: 1px solid var(--line-soft);
+}
+
+// Le toggle reste à pleine opacité : c'est lui qu'on cherche pour réactiver la bande.
+.band.off > :not(:first-child) {
+  opacity: 0.35;
+}

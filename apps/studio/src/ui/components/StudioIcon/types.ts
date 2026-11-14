@@ -45,4 +45,5 @@ export type StudioIconLabel =
   | 'gate'
   | 'dattorro'
   | 'compressor'
-  | 'delay';
+  | 'delay'
+  | 'eq';
