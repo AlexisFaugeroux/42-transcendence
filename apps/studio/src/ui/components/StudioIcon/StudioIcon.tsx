@@ -132,12 +132,80 @@ const STUDIO_ICONS: Record<StudioIconLabel, IconDefinition | undefined> = {
       <path d="M19.92 12.08L12 20l-7.92-7.92l1.42-1.41l5.5 5.5V2h2v14.17l5.5-5.51zM12 20H2v2h20v-2z" />
     ),
   },
+  highPass: {
+    viewBox: '0 0 16 16',
+    props: { fill: 'none', stroke: 'currentColor', strokeWidth: 1 },
+    children: (
+      <g>
+        <rect
+          width={16}
+          height={16}
+          rx={3}
+          strokeOpacity={0.2}
+          fill="currentColor"
+          fillOpacity={0.05}
+        />
+        <path d="M15 8h-3C5.5 8 6 5 4 5s-3 8-3 8" />
+      </g>
+    ),
+  },
+  highShelf: {
+    viewBox: '0 0 16 16',
+    props: { fill: 'none', stroke: 'currentColor', strokeWidth: 1 },
+    children: (
+      <g>
+        <rect
+          width={16}
+          height={16}
+          rx={3}
+          strokeOpacity={0.2}
+          fill="currentColor"
+          fillOpacity={0.05}
+        />
+        <path d="M15 13h-4c-3 0-3-5-6-5H1m0 0h4c3 0 3-5 6-5h4" />
+      </g>
+    ),
+  },
   loop: (
     <g fill="currentColor">
       <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7z" />
       <path d="M17 17H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
     </g>
   ),
+  lowPass: {
+    viewBox: '0 0 16 16',
+    props: { fill: 'none', stroke: 'currentColor', strokeWidth: 1 },
+    children: (
+      <g>
+        <rect
+          width={16}
+          height={16}
+          rx={3}
+          strokeOpacity={0.2}
+          fill="currentColor"
+          fillOpacity={0.05}
+        />
+        <path d="M15 8h-3C5.5 8 6 5 4 5s-3 8-3 8" transform="matrix(-1,0,0,1,16,0)" />
+      </g>
+    ),
+  },
+  lowShelf: {
+    viewBox: '0 0 16 16',
+    props: { fill: 'none', stroke: 'currentColor', strokeWidth: 1 },
+    children: (
+      <g>
+        <rect
+          width={16}
+          height={16}
+          rx={3}
+          strokeOpacity={0.2}
+          fill="currentColor"
+          fillOpacity={0.05}
+        />
+        <path d="M1 3h4c3 0 3 5 6 5h4m0 0h-4c-3 0-3 5-6 5H1" />
+      </g>
+    ),
+  },
   marker: <path d="M5 4h11l3 4-3 4H5z" fill="currentColor" />,
   maximizer: {
     viewBox: '0 0 24 24',
@@ -200,6 +268,23 @@ const STUDIO_ICONS: Record<StudioIconLabel, IconDefinition | undefined> = {
       <rect x="14" y="4" width="4" height="16" />
     </g>
   ),
+  peak: {
+    viewBox: '0 0 16 16',
+    props: { fill: 'none', stroke: 'currentColor', strokeWidth: 1 },
+    children: (
+      <g>
+        <rect
+          width={16}
+          height={16}
+          rx={3}
+          strokeOpacity={0.2}
+          fill="currentColor"
+          fillOpacity={0.05}
+        />
+        <path d="M1 8h2c3 0 2-5 5-5s2 5 5 5h2m0 0h-2c-3 0-2 5-5 5S6 8 3 8H1" />
+      </g>
+    ),
+  },
   pencil: (
     <path
       d="M3 17.25V21h3.75L18 9.75 14.25 6 3 17.25zM20.7 7.04a1 1 0 0 0 0-1.4l-2.34-2.34a1 1 0 0 0-1.4 0L15.13 5.13l3.74 3.74 1.83-1.83z"

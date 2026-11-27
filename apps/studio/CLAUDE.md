@@ -74,7 +74,7 @@ studio/
 │       │               effect, UnknownDevice)
 │       ├── Editor/ · Footer/ · PanelFrame/
 │       └── components/ (MsnPeakMeter, MsnParamGroup, MsnParamKnob, MsnParamSelect,
-│                        MsnParamToggle, StudioIcon)
+│                        MsnParamToggle, MsnParamValue, StudioIcon)
 └── vite.config.ts
 ```
 

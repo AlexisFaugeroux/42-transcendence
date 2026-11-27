@@ -1,30 +1,19 @@
-import type { AutomatableParameterFieldAdapter } from '@opendaw/studio-adapters';
 import { RevampDeviceBoxAdapter } from '@opendaw/studio-adapters';
 import clsx from 'clsx';
-import { type JSX, type ReactNode, useEffect, useState } from 'react';
+import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
 import { useProject } from '../../contexts/ProjectContext';
-import { MsnParamKnob } from '../components/MsnParamKnob/MsnParamKnob';
-import { MsnParamSelect } from '../components/MsnParamSelect/MsnParamSelect';
 import { MsnParamToggle } from '../components/MsnParamToggle/MsnParamToggle';
+import { MsnParamValue } from '../components/MsnParamValue/MsnParamValue';
+import { StudioIcon } from '../components/StudioIcon/StudioIcon';
 import type { DeviceProps } from './deviceRegistry';
+import { type Band, bandControls, getBands } from './EqFilter/bands';
+import { EqGrid } from './EqFilter/EqGrid';
+import { useCurvesPainter } from './EqFilter/useCurvesPainter';
+import { useSpectrumPainter } from './EqFilter/useSpectrumPainter';
 import styles from './EqFilterDevice.module.scss';
 
-// Pente des filtres passe-haut / passe-bas : l'index 0..3 du paramètre `order`,
-// dans le même ordre que le StringMapping du SDK (12 / 24 / 36 / 48 dB/oct).
-const SLOPE_OPTIONS = ['12', '24', '36', '48'].map((db, index) => ({
-  label: `${db} dB`,
-  value: index,
-}));
-
-interface BandProps {
-  enabled: AutomatableParameterFieldAdapter<boolean>;
-  label: string;
-  children: ReactNode;
-}
-
-// Une bande désactivée reste éditable : on la grise seulement, pour qu'on puisse
-// la régler avant de l'activer.
-function Band({ enabled, label, children }: BandProps): JSX.Element {
+function BandColumn({ band }: { band: Band }): JSX.Element {
+  const { enabled } = band.params;
   const [isEnabled, setIsEnabled] = useState(() => enabled.getValue());
 
   useEffect(() => {
@@ -39,8 +28,17 @@ function Band({ enabled, label, children }: BandProps): JSX.Element {
 
   return (
     <div className={clsx(styles.band, !isEnabled && styles.off)}>
-      <MsnParamToggle param={enabled} label={label} column size="small" />
-      {children}
+      <MsnParamToggle
+        param={enabled}
+        color={band.color.full}
+        label={<StudioIcon name={band.icon} size={12} />}
+        size="small"
+      />
+      <div className={styles.values}>
+        {bandControls(band).map((param) => (
+          <MsnParamValue key={param.name} param={param} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -48,106 +46,28 @@ function Band({ enabled, label, children }: BandProps): JSX.Element {
 export function EqFilterDevice({ effect }: DeviceProps): JSX.Element {
   const { project } = useProject();
   const revamp = project.boxAdapters.adapterFor(effect.box, RevampDeviceBoxAdapter);
-  const { highBell, highPass, highShelf, lowBell, lowPass, lowShelf, midBell } =
-    revamp.namedParameter;
+  const bands = useMemo(() => getBands(revamp), [revamp]);
+  const spectrumAddress = useMemo(() => revamp.spectrum, [revamp]);
+  const spectrumRef = useRef<HTMLCanvasElement>(null);
+  const curvesRef = useRef<HTMLCanvasElement>(null);
+
+  useSpectrumPainter(spectrumRef, spectrumAddress);
+  useCurvesPainter(curvesRef, bands);
 
   return (
     <div className={styles.eq}>
-      <Band enabled={highPass.enabled} label="HP">
-        <MsnParamKnob
-          param={highPass.frequency}
-          label="Freq"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamKnob
-          param={highPass.q}
-          label="Q"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamSelect param={highPass.order} options={SLOPE_OPTIONS} />
-      </Band>
-      <Band enabled={lowShelf.enabled} label="LS">
-        <MsnParamKnob
-          param={lowShelf.frequency}
-          label="Freq"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamKnob
-          param={lowShelf.gain}
-          label="Gain"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-      </Band>
-      {[
-        { bell: lowBell, label: 'Lo' },
-        { bell: midBell, label: 'Mid' },
-        { bell: highBell, label: 'Hi' },
-      ].map(({ bell, label }) => (
-        <Band key={label} enabled={bell.enabled} label={label}>
-          <MsnParamKnob
-            param={bell.frequency}
-            label="Freq"
-            size="small"
-            disabled={false}
-            color="var(--accent)"
-          />
-          <MsnParamKnob
-            param={bell.gain}
-            label="Gain"
-            size="small"
-            disabled={false}
-            color="var(--accent)"
-          />
-          <MsnParamKnob
-            param={bell.q}
-            label="Q"
-            size="small"
-            disabled={false}
-            color="var(--accent)"
-          />
-        </Band>
-      ))}
-      <Band enabled={highShelf.enabled} label="HS">
-        <MsnParamKnob
-          param={highShelf.frequency}
-          label="Freq"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamKnob
-          param={highShelf.gain}
-          label="Gain"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-      </Band>
-      <Band enabled={lowPass.enabled} label="LP">
-        <MsnParamKnob
-          param={lowPass.frequency}
-          label="Freq"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamKnob
-          param={lowPass.q}
-          label="Q"
-          size="small"
-          disabled={false}
-          color="var(--accent)"
-        />
-        <MsnParamSelect param={lowPass.order} options={SLOPE_OPTIONS} />
-      </Band>
+      <div className={styles.screen}>
+        <div className={styles.plot}>
+          <EqGrid />
+          <canvas ref={spectrumRef} />
+          <canvas ref={curvesRef} />
+        </div>
+      </div>
+      <div className={styles.bands}>
+        {bands.map((band) => (
+          <BandColumn key={band.params.frequency.name} band={band} />
+        ))}
+      </div>
     </div>
   );
 }

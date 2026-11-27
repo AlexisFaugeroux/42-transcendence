@@ -1,13 +1,13 @@
 import type { AutomatableParameterFieldAdapter } from '@opendaw/studio-adapters';
 import clsx from 'clsx';
-import { type CSSProperties, type JSX, useEffect, useState } from 'react';
+import { type CSSProperties, type JSX, type ReactNode, useEffect, useState } from 'react';
 import { useProject } from '../../../contexts/ProjectContext';
 import styles from './MsnParamToggle.module.scss';
 
 interface MsnParamToggleProps {
   param: AutomatableParameterFieldAdapter<boolean>;
   color?: string;
-  label?: string;
+  label?: ReactNode;
   column?: boolean;
   size?: 'normal' | 'small';
 }

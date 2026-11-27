@@ -1,0 +1,19 @@
+.grid {
+  overflow: visible;
+}
+
+.line {
+  stroke: var(--line-faint);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.line.zero {
+  stroke: var(--line-hover);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  fill: rgba(255, 255, 255, 0.25);
+}

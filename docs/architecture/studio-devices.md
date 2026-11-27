@@ -146,9 +146,17 @@ Keep the mapping in the two tables. Do not rename around it.
 - **The EQ / Filter is a single box with seven bands.** `RevampDeviceBox` exposes
   a high-pass, low shelf, three bells, high shelf and low-pass, each with its own
   `enabled` parameter. Only the high-pass is on by default (`EffectParameterDefaults`),
-  so a fresh device barely changes the sound. A band that is off stays editable —
+  so a fresh device barely changes the sound. A band that is off stays editable:
   `EqFilterDevice` only dims it. The pass filters' `order` is an index `0..3`
   meaning 12 / 24 / 36 / 48 dB/oct, not a number of poles.
+- **The EQ curves are computed, not measured.** `EqFilter/response.ts` rebuilds
+  each band's biquad with `BiquadCoeff` and asks it for its magnitude response,
+  the same way openDAW's Revamp editor does. A pass band is drawn as its single
+  biquad scaled by `order + 1`, because the engine cascades that many identical
+  sections. The live spectrum under the curves is the engine's analyser, read
+  from `adapter.spectrum` through `liveStreamReceiver`; it is only broadcast
+  while something subscribes. Both canvases repaint through `CanvasUnitPainter`
+  on parameter changes or analyser frames, never on React renders.
 
 ## Where the specs live
 

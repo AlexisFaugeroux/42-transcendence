@@ -46,4 +46,10 @@ export type StudioIconLabel =
   | 'dattorro'
   | 'compressor'
   | 'delay'
-  | 'eq';
+  | 'eq'
+  // EQ bands - openDAW filter shapes
+  | 'highPass'
+  | 'lowShelf'
+  | 'peak'
+  | 'highShelf'
+  | 'lowPass';

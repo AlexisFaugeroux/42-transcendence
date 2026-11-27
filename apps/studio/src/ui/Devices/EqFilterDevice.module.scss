@@ -1,8 +1,44 @@
+$band-width: 50px;
+$band-gap: 4px;
+$band-count: 7;
+
 .eq {
-  flex: 1;
+  align-self: stretch;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  width: $band-width * $band-count + $band-gap * ($band-count - 1);
+}
+
+// The padding is where the grid draws its axis labels.
+.screen {
+  flex: 1 1 auto;
+  min-height: 96px;
+  display: flex;
+  padding: 12px 8px 6px 20px;
+  background: var(--color-void);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+
+.plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  > svg,
+  > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.bands {
+  display: grid;
+  grid-template-columns: repeat($band-count, $band-width);
+  column-gap: $band-gap;
 }
 
 .band {
@@ -10,15 +46,17 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 0 4px;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
   transition: opacity 0.1s;
 }
 
-.band + .band {
-  border-left: 1px solid var(--line-soft);
-}
-
-// Le toggle reste à pleine opacité : c'est lui qu'on cherche pour réactiver la bande.
-.band.off > :not(:first-child) {
+// A band that is off stays editable: only its values are dimmed, never its switch.
+.band.off .values {
   opacity: 0.35;
 }
